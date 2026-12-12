@@ -9,7 +9,7 @@
   --subtle:   rgba(0, 0, 0, .0373);  /* ホバー背景 */
   --subtle-2: rgba(0, 0, 0, .0578);  /* 選択中背景 */
   --card:     rgba(255, 255, 255, .72);
-  --flyout:   rgba(252, 252, 252, .88);
+  --flyout:   rgba(252, 252, 252, .98);  /* 親 .gnav の backdrop-filter で背面がぼけないため、ほぼ不透明にする */
   --font: "Segoe UI Variable Text", "Segoe UI", "Yu Gothic UI", Meiryo,
           "Hiragino Kaku Gothic ProN", sans-serif;
 }
@@ -76,6 +76,12 @@ a.gnav__toggle::after { transform: rotate(-45deg); vertical-align: 1px; }
 .gnav__link:hover { text-decoration: underline; }
 .gnav__col p { font-size: 12px; line-height: 1.6; color: var(--muted);
                margin: 0 0 12px; padding: 0 10px; }
+/* 項目を独立したマスで並べるパネル（見積書） */
+.gnav__panel-inner--cells { gap: 8px; }
+.gnav__panel-inner--cells .gnav__top { grid-row: span 2; }
+.gnav__panel-inner--cells .gnav__col { border: 1px solid var(--stroke); border-radius: 6px;
+               background: rgba(255, 255, 255, .7); }
+.gnav__panel-inner--cells .gnav__col p { margin-bottom: 8px; }
 .gnav__close { display: block; margin: 8px auto 0; padding: 5px 16px;
                font: 12px/1.4 var(--font); color: var(--text); cursor: pointer;
                background: var(--subtle); border: 1px solid transparent; border-radius: 4px;
@@ -96,6 +102,7 @@ a.gnav__toggle::after { transform: rotate(-45deg); vertical-align: 1px; }
   .gnav__item { flex: 0 0 calc(50% - 2px); box-sizing: border-box; }
   .gnav__panel { position: static; margin-top: 8px; }
   .gnav__panel-inner { grid-template-columns: 1fr; }
+  .gnav__panel-inner--cells .gnav__top { grid-row: auto; }
   .gnav__top img { max-width: 240px; margin: 0 auto 8px; }
   .gnav__top { margin-bottom: 8px; }
   /* タップ領域 44×44px 以上 */
