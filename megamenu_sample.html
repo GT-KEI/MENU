@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>メガメニュー サンプル</title>
+<style>
+body { margin: 24px; background: #fff; }
+.gnav__panel-placeholder { padding: 24px; text-align: center; color: #666; }
+:root {
+  --accent: #eb5505;      /* アクセント（オレンジ） */
+  --text:   #333333;
+  --muted:  #666666;
+  --line:   #dddddd;
+  --panel:  #f2f2f2;
+}
+.gnav { font-family: "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+        color: var(--text); max-width: 1000px; margin: 0 auto; }
+
+/* ---- タブ列 ---- */
+.gnav__list { display: flex; list-style: none; margin: 0; padding: 0; }
+.gnav__item { flex: 1; position: relative; text-align: center;
+              padding: 16px 8px 20px; border-left: 1px solid var(--line); }
+.gnav__item:first-child { border-left: none; }
+.gnav__title { display: block; font-size: 13px; font-weight: bold; }
+.gnav__icon  { display: block; font-size: 44px; margin: 12px 0; }
+
+/* ---- 開閉ボタン ---- */
+.gnav__toggle { font-size: 11px; padding: 4px 12px; cursor: pointer;
+                background: #fff; border: 1px solid #ccc; border-radius: 2px; }
+.gnav__toggle::before { content: "+ "; color: var(--accent); font-weight: bold; }
+.gnav__toggle[aria-expanded="true"] { background: #eee; color: var(--muted); }
+.gnav__toggle[aria-expanded="true"]::before { content: "− "; }
+
+/* 選択中タブの下に吹き出し三角を出す */
+.gnav__item.is-active::after {
+  content: ""; position: absolute; left: 50%; bottom: -1px;
+  transform: translateX(-50%);
+  border: 10px solid transparent; border-bottom-color: var(--panel); }
+
+/* ---- パネル ---- */
+.gnav__panel { background: var(--panel); padding: 20px 20px 12px;
+               animation: gnav-open .25s ease-out; }
+.gnav__panel-inner { display: grid;
+               grid-template-columns: 1.2fr repeat(3, 1fr); gap: 0 24px; }
+.gnav__top { display: block; text-decoration: none; }
+.gnav__top img { display: block; width: 100%; }
+.gnav__col { border-left: 1px solid var(--line); padding-left: 16px; }
+.gnav__link, .gnav__top span { color: #0064b4; font-size: 13px;
+               font-weight: bold; text-decoration: none; }
+.gnav__link::before, .gnav__top span::before {
+               content: "▶"; color: var(--accent); font-size: 9px; margin-right: 6px; }
+.gnav__link:hover { text-decoration: underline; }
+.gnav__col p { font-size: 12px; color: var(--muted); margin: 4px 0 18px; }
+.gnav__close { display: block; margin: 8px auto 0; padding: 3px 14px;
+               font-size: 11px; color: #fff; background: #999;
+               border: none; border-radius: 12px; cursor: pointer; }
+
+@keyframes gnav-open { from { opacity: 0; transform: translateY(-6px); }
+                       to   { opacity: 1; transform: none; } }
+
+/* ---- スマートフォン（767px以下） ---- */
+@media (max-width: 767px) {
+  .gnav__list { flex-wrap: wrap; }
+  .gnav__item { flex: 0 0 50%; border-left: none;
+                border-bottom: 1px solid var(--line); }
+  .gnav__panel-inner { grid-template-columns: 1fr; }
+  .gnav__col { border-left: none; padding-left: 0; }
+}
+
+/* 動きを減らす設定の利用者にはアニメーションを止める */
+@media (prefers-reduced-motion: reduce) {
+  .gnav__panel { animation: none; }
+}
+</style>
+</head>
+<body>
+<nav class="gnav" aria-label="グローバルナビゲーション">
+  <ul class="gnav__list">
+    <li class="gnav__item">
+      <span class="gnav__title">スマートフォン・携帯電話</span>
+      <span class="gnav__icon" aria-hidden="true">📱</span>
+      <button type="button" class="gnav__toggle"
+              aria-expanded="false" aria-controls="panel-1">
+        メニューを開く</button>
+    </li>
+    <li class="gnav__item">
+      <span class="gnav__title">インターネット</span>
+      <span class="gnav__icon" aria-hidden="true">🖥</span>
+      <button type="button" class="gnav__toggle"
+              aria-expanded="false" aria-controls="panel-2">
+        メニューを開く</button>
+    </li>
+    <li class="gnav__item">
+      <span class="gnav__title">コンテンツ</span>
+      <span class="gnav__icon" aria-hidden="true">☁️</span>
+      <button type="button" class="gnav__toggle"
+              aria-expanded="false" aria-controls="panel-3">
+        メニューを開く</button>
+    </li>
+    <li class="gnav__item">
+      <span class="gnav__title">サポート</span>
+      <span class="gnav__icon" aria-hidden="true">💬</span>
+      <button type="button" class="gnav__toggle"
+              aria-expanded="false" aria-controls="panel-4">
+        メニューを開く</button>
+    </li>
+    <li class="gnav__item">
+      <span class="gnav__title">オンラインショップ</span>
+      <span class="gnav__icon" aria-hidden="true">🛒</span>
+      <button type="button" class="gnav__toggle"
+              aria-expanded="false" aria-controls="panel-5">
+        メニューを開く</button>
+    </li>
+  </ul>
+
+  <!-- ドロップダウンパネル（タブ1つにつき1つ） -->
+  <div class="gnav__panel" id="panel-1" hidden>
+    <div class="gnav__panel-inner">
+      <a class="gnav__top" href="#">
+        <span style="display:block;font-size:36px;text-align:center;white-space:nowrap">📱📱📱</span>
+        <span>スマートフォン・携帯電話 トップ</span></a>
+      <div class="gnav__col">
+        <a class="gnav__link" href="#">製品</a>
+        <p>iPhone、スマートフォン、タブレット、ケータイ、取扱い機種はこちら</p>
+        <a class="gnav__link" href="#">エリア</a>
+        <p>4G LTE、3G対応エリアのご確認などはこちら</p>
+      </div>
+      <div class="gnav__col">
+        <a class="gnav__link" href="#">料金・割引</a>
+        <p>スマートフォン、ケータイなどの料金・割引プランはこちら</p>
+        <a class="gnav__link" href="#">キャンペーン</a>
+        <p>スマートフォン、ケータイに関するキャンペーン情報はこちら</p>
+      </div>
+      <div class="gnav__col">
+        <a class="gnav__link" href="#">サービス・機能</a>
+        <p>スマートフォン、ケータイでご利用いただけるサービス・機能はこちら</p>
+      </div>
+    </div>
+    <button type="button" class="gnav__close">× 閉じる</button>
+  </div>
+  <div class="gnav__panel" id="panel-2" hidden>
+    <div class="gnav__panel-placeholder">（パネル2の内容をここに記述）</div>
+    <button type="button" class="gnav__close">× 閉じる</button>
+  </div>
+  <div class="gnav__panel" id="panel-3" hidden>
+    <div class="gnav__panel-placeholder">（パネル3の内容をここに記述）</div>
+    <button type="button" class="gnav__close">× 閉じる</button>
+  </div>
+  <div class="gnav__panel" id="panel-4" hidden>
+    <div class="gnav__panel-placeholder">（パネル4の内容をここに記述）</div>
+    <button type="button" class="gnav__close">× 閉じる</button>
+  </div>
+  <div class="gnav__panel" id="panel-5" hidden>
+    <div class="gnav__panel-placeholder">（パネル5の内容をここに記述）</div>
+    <button type="button" class="gnav__close">× 閉じる</button>
+  </div>
+</nav>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const nav     = document.querySelector(".gnav");
+  const toggles = nav.querySelectorAll(".gnav__toggle");
+
+  // 指定ボタンのパネルを開閉する
+  function setOpen(btn, open) {
+    const panel = document.getElementById(btn.getAttribute("aria-controls"));
+    btn.setAttribute("aria-expanded", String(open));
+    btn.textContent = open ? "メニューを閉じる" : "メニューを開く";
+    btn.closest(".gnav__item").classList.toggle("is-active", open);
+    panel.hidden = !open;
+  }
+
+  // すべて閉じる（focusBack=true なら開いていたボタンへフォーカスを戻す）
+  function closeAll(focusBack = false) {
+    toggles.forEach((btn) => {
+      if (btn.getAttribute("aria-expanded") === "true") {
+        setOpen(btn, false);
+        if (focusBack) btn.focus();
+      }
+    });
+  }
+
+  // タブの開閉ボタン：同時に開くパネルは常に1つ
+  toggles.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const wasOpen = btn.getAttribute("aria-expanded") === "true";
+      closeAll();
+      if (!wasOpen) setOpen(btn, true);
+    });
+  });
+
+  // パネル下部の「閉じる」ボタン
+  nav.querySelectorAll(".gnav__close").forEach((btn) =>
+    btn.addEventListener("click", () => closeAll(true)));
+
+  // Esc キーで閉じる
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeAll(true);
+  });
+
+  // ナビ外をクリックしたら閉じる
+  document.addEventListener("click", (e) => {
+    if (!nav.contains(e.target)) closeAll();
+  });
+});
+</script>
+</body>
+</html>

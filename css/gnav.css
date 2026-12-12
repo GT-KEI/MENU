@@ -1,0 +1,111 @@
+/* メガメニュー型グローバルナビゲーション（UI-NAV-001 準拠／Windows 11 Fluent 風） */
+:root {
+  --accent:   #005fb8;               /* Windows 11 アクセント（青） */
+  --accent-h: #1a6fc0;
+  --text:     #1a1a1a;
+  --muted:    #5d5d5d;
+  --stroke:   rgba(0, 0, 0, .0578);
+  --stroke-b: rgba(0, 0, 0, .1622);
+  --subtle:   rgba(0, 0, 0, .0373);  /* ホバー背景 */
+  --subtle-2: rgba(0, 0, 0, .0578);  /* 選択中背景 */
+  --card:     rgba(255, 255, 255, .72);
+  --flyout:   rgba(252, 252, 252, .88);
+  --font: "Segoe UI Variable Text", "Segoe UI", "Yu Gothic UI", Meiryo,
+          "Hiragino Kaku Gothic ProN", sans-serif;
+}
+.gnav { position: relative; font-family: var(--font); color: var(--text);
+        max-width: 1000px; margin: 24px auto; padding: 6px; box-sizing: border-box;
+        background: var(--card); border: 1px solid var(--stroke); border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, .04);
+        -webkit-backdrop-filter: blur(30px) saturate(125%);
+        backdrop-filter: blur(30px) saturate(125%); }
+
+/* ---- タブ列 ---- */
+.gnav__list { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
+.gnav__item { flex: 1; position: relative; text-align: center; border-radius: 6px;
+              padding: 14px 8px 18px; transition: background .1s; }
+.gnav__item:hover { background: var(--subtle); }
+.gnav__item.is-active { background: var(--subtle-2); }
+.gnav__title { display: block; font-size: 13px; font-weight: 600; color: var(--muted); }
+.gnav__item.is-active .gnav__title { color: var(--text); }
+.gnav__icon  { display: block; width: 48px; height: 48px; margin: 10px auto 12px; }
+
+/* 選択中インジケーター（Windows 11 のナビゲーションと同じ縦長ピル） */
+.gnav__item.is-active::after {
+  content: ""; position: absolute; left: 50%; bottom: 5px; transform: translateX(-50%);
+  width: 16px; height: 3px; border-radius: 2px; background: var(--accent); }
+
+/* ---- 開閉ボタン（Fluent 標準ボタン） ---- */
+.gnav__toggle { font: 12px/1.4 var(--font); color: var(--text); cursor: pointer;
+                padding: 5px 12px; background: rgba(255, 255, 255, .7);
+                border: 1px solid var(--stroke); border-bottom-color: var(--stroke-b);
+                border-radius: 4px; transition: background .1s; }
+.gnav__toggle:hover  { background: rgba(249, 249, 249, .9); }
+.gnav__toggle:active { background: rgba(249, 249, 249, .5); color: var(--muted); }
+/* シェブロン：閉＝下向き／開＝上向き／リンク＝右向き */
+.gnav__toggle::after { content: ""; display: inline-block; width: 5px; height: 5px;
+                margin-left: 8px; vertical-align: 2px;
+                border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+                transform: rotate(45deg); transition: transform .2s; }
+.gnav__toggle[aria-expanded="true"] { background: var(--accent); color: #fff;
+                border-color: transparent; }
+.gnav__toggle[aria-expanded="true"]:hover { background: var(--accent-h); }
+.gnav__toggle[aria-expanded="true"]::after { transform: rotate(-135deg); vertical-align: -1px; }
+a.gnav__toggle { display: inline-block; text-decoration: none; }
+a.gnav__toggle::after { transform: rotate(-45deg); vertical-align: 1px; }
+
+/* ---- パネル（フライアウト） ---- */
+.gnav__panel { position: absolute; left: 0; right: 0; top: calc(100% + 8px); z-index: 10;
+               padding: 16px 16px 12px; background: var(--flyout);
+               border: 1px solid rgba(0, 0, 0, .08); border-radius: 8px;
+               box-shadow: 0 8px 16px rgba(0, 0, 0, .14);
+               -webkit-backdrop-filter: blur(30px) saturate(125%);
+               backdrop-filter: blur(30px) saturate(125%);
+               animation: gnav-open .25s cubic-bezier(0, 0, 0, 1); }
+.gnav__panel-inner { display: grid;
+               grid-template-columns: 1.2fr repeat(3, 1fr); gap: 0 8px; }
+.gnav__top { display: block; padding: 8px; border-radius: 6px; text-decoration: none;
+             transition: background .1s; }
+.gnav__top:hover { background: var(--subtle); }
+.gnav__top img { display: block; width: 100%; height: auto; margin-bottom: 8px;
+                 border-radius: 4px; border: 1px solid var(--stroke); }
+.gnav__col { padding: 0; }
+.gnav__link, .gnav__top span { display: block; color: var(--accent); font-size: 13px;
+               font-weight: 600; text-decoration: none; }
+.gnav__link { padding: 8px 10px 2px; border-radius: 6px 6px 0 0; }
+.gnav__link:hover { text-decoration: underline; }
+.gnav__col p { font-size: 12px; line-height: 1.6; color: var(--muted);
+               margin: 0 0 12px; padding: 0 10px; }
+.gnav__close { display: block; margin: 8px auto 0; padding: 5px 16px;
+               font: 12px/1.4 var(--font); color: var(--text); cursor: pointer;
+               background: var(--subtle); border: 1px solid transparent; border-radius: 4px;
+               transition: background .1s; }
+.gnav__close:hover { background: var(--subtle-2); }
+
+/* フォーカスリング（Windows 11 の二重リング。消さない） */
+.gnav a:focus-visible, .gnav button:focus-visible {
+  outline: 2px solid var(--text); outline-offset: 1px; box-shadow: 0 0 0 1px #fff inset; }
+
+@keyframes gnav-open { from { opacity: 0; transform: translateY(-8px); }
+                       to   { opacity: 1; transform: none; } }
+
+/* ---- スマートフォン（767px以下） ---- */
+@media (max-width: 767px) {
+  .gnav { margin: 12px; }
+  .gnav__list { flex-wrap: wrap; }
+  .gnav__item { flex: 0 0 calc(50% - 2px); box-sizing: border-box; }
+  .gnav__panel { position: static; margin-top: 8px; }
+  .gnav__panel-inner { grid-template-columns: 1fr; }
+  .gnav__top img { max-width: 240px; margin: 0 auto 8px; }
+  .gnav__top { margin-bottom: 8px; }
+  /* タップ領域 44×44px 以上 */
+  .gnav__toggle, .gnav__close { min-height: 44px; min-width: 44px; padding: 0 16px; }
+  a.gnav__toggle { line-height: 42px; }
+  .gnav__link { padding: 12px 10px 2px; }
+}
+
+/* 動きを減らす設定の利用者にはアニメーションを止める */
+@media (prefers-reduced-motion: reduce) {
+  .gnav__panel { animation: none; }
+  .gnav__item, .gnav__toggle, .gnav__toggle::after, .gnav__top, .gnav__close { transition: none; }
+}

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>メニュー</title>
+  <link rel="stylesheet" href="css/gnav.css">
+  <script src="js/gnav.js" defer></script>
+  <style>
+    /* Windows 11 の Mica 風背景 */
+    body { margin: 0; min-height: 100vh; padding: 1px 0;
+           background: #f3f3f3 linear-gradient(135deg, #e8eef8 0%, #f3f3f3 45%, #f4eef5 100%) fixed; }
+    .page-main { max-width: 1000px; margin: 16px auto; padding: 16px 20px; box-sizing: border-box;
+                 font-family: "Segoe UI Variable Text", "Segoe UI", "Yu Gothic UI", Meiryo, sans-serif;
+                 color: #1a1a1a; background: rgba(255,255,255,.72);
+                 border: 1px solid rgba(0,0,0,.0578); border-radius: 8px; }
+    .page-main h2 { font-size: 20px; font-weight: 600; margin: 0 0 8px; }
+    .page-main p { font-size: 13px; color: #5d5d5d; margin: 0; }
+    @media (max-width: 767px) { .page-main { margin: 12px; } }
+  </style>
+</head>
+<body>
+<nav class="gnav" aria-label="グローバルナビゲーション">
+  <ul class="gnav__list">
+    <li class="gnav__item">
+      <span class="gnav__title">見積書</span>
+      <img class="gnav__icon" src="img/icon-estimate.svg" alt="" width="48" height="48">
+      <!-- パネルを持たず、外部ページへ直接遷移するタブ -->
+      <a class="gnav__toggle" href="https://test-20261212-gt-kei.vercel.app/estimates">メニューを開く</a>
+    </li>
+    <li class="gnav__item">
+      <span class="gnav__title">インターネット</span>
+      <img class="gnav__icon" src="img/icon-internet.svg" alt="" width="48" height="48">
+      <button type="button" class="gnav__toggle"
+              aria-expanded="false" aria-controls="panel-2">メニューを開く</button>
+    </li>
+    <li class="gnav__item">
+      <span class="gnav__title">コンテンツ</span>
+      <img class="gnav__icon" src="img/icon-contents.svg" alt="" width="48" height="48">
+      <button type="button" class="gnav__toggle"
+              aria-expanded="false" aria-controls="panel-3">メニューを開く</button>
+    </li>
+    <li class="gnav__item">
+      <span class="gnav__title">サポート</span>
+      <img class="gnav__icon" src="img/icon-support.svg" alt="" width="48" height="48">
+      <button type="button" class="gnav__toggle"
+              aria-expanded="false" aria-controls="panel-4">メニューを開く</button>
+    </li>
+    <li class="gnav__item">
+      <span class="gnav__title">グランドテックHP</span>
+      <img class="gnav__icon" src="img/icon-company.svg" alt="" width="48" height="48">
+      <!-- パネルを持たず、外部ページへ直接遷移するタブ -->
+      <a class="gnav__toggle" href="https://grand-tec.jp/">メニューを開く</a>
+    </li>
+  </ul>
+
+  <!-- ドロップダウンパネル（タブ1つにつき1つ） -->
+
+  <div class="gnav__panel" id="panel-2" hidden>
+    <div class="gnav__panel-inner">
+      <a class="gnav__top" href="#">
+        <img src="img/thumb-internet.svg" alt="" width="240" height="150">
+        <span>インターネット トップ</span></a>
+      <div class="gnav__col">
+        <a class="gnav__link" href="#">光回線</a>
+        <p>ご自宅向け高速光インターネットサービスはこちら</p>
+        <a class="gnav__link" href="#">ホームルーター</a>
+        <p>工事不要ですぐに使えるホームルーターはこちら</p>
+      </div>
+      <div class="gnav__col">
+        <a class="gnav__link" href="#">料金・割引</a>
+        <p>インターネットの料金プラン、セット割引はこちら</p>
+        <a class="gnav__link" href="#">キャンペーン</a>
+        <p>インターネットに関するキャンペーン情報はこちら</p>
+      </div>
+      <div class="gnav__col">
+        <a class="gnav__link" href="#">提供エリア・お申し込み</a>
+        <p>ご住所の提供エリア確認とお申し込みはこちら</p>
+      </div>
+    </div>
+    <button type="button" class="gnav__close">× 閉じる</button>
+  </div>
+
+  <div class="gnav__panel" id="panel-3" hidden>
+    <div class="gnav__panel-inner">
+      <a class="gnav__top" href="#">
+        <img src="img/thumb-contents.svg" alt="" width="240" height="150">
+        <span>コンテンツ トップ</span></a>
+      <div class="gnav__col">
+        <a class="gnav__link" href="#">音楽</a>
+        <p>聴き放題の音楽配信サービスはこちら</p>
+        <a class="gnav__link" href="#">動画</a>
+        <p>映画・ドラマ・アニメなどの動画配信サービスはこちら</p>
+      </div>
+      <div class="gnav__col">
+        <a class="gnav__link" href="#">電子書籍</a>
+        <p>マンガ・小説・雑誌が読める電子書籍サービスはこちら</p>
+        <a class="gnav__link" href="#">ゲーム</a>
+        <p>スマートフォンで楽しめるゲーム情報はこちら</p>
+      </div>
+      <div class="gnav__col">
+        <a class="gnav__link" href="#">クラウドストレージ</a>
+        <p>写真やデータを安全に保存できるクラウドサービスはこちら</p>
+      </div>
+    </div>
+    <button type="button" class="gnav__close">× 閉じる</button>
+  </div>
+
+  <div class="gnav__panel" id="panel-4" hidden>
+    <div class="gnav__panel-inner">
+      <a class="gnav__top" href="#">
+        <img src="img/thumb-support.svg" alt="" width="240" height="150">
+        <span>サポート トップ</span></a>
+      <div class="gnav__col">
+        <a class="gnav__link" href="#">よくあるご質問</a>
+        <p>お客さまから多く寄せられるご質問と回答はこちら</p>
+        <a class="gnav__link" href="#">お問い合わせ</a>
+        <p>電話・チャットでのお問い合わせ窓口はこちら</p>
+      </div>
+      <div class="gnav__col">
+        <a class="gnav__link" href="#">故障・修理</a>
+        <p>故障かなと思ったときの確認方法と修理受付はこちら</p>
+        <a class="gnav__link" href="#">各種お手続き</a>
+        <p>料金プラン変更・住所変更などのお手続きはこちら</p>
+      </div>
+      <div class="gnav__col">
+        <a class="gnav__link" href="#">取扱説明書</a>
+        <p>製品の取扱説明書・設定ガイドのダウンロードはこちら</p>
+      </div>
+    </div>
+    <button type="button" class="gnav__close">× 閉じる</button>
+  </div>
+
+</nav>
+
+<main class="page-main">
+  <h2>ピックアップ</h2>
+  <p>（ページ本文をここに記述）</p>
+</main>
+</body>
+</html>
