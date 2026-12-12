@@ -17,6 +17,14 @@
   outline: none; background: #fff;
   border-bottom: 2px solid var(--accent); padding-bottom: 5px; }
 
+/* 期限（日付）入力 */
+.todo__date { flex: none; width: 150px; font: 14px/1.4 var(--font); color: var(--text);
+              padding: 5px 8px; background: rgba(255, 255, 255, .7);
+              border: 1px solid var(--stroke); border-bottom: 1px solid rgba(0, 0, 0, .4458);
+              border-radius: 4px; }
+.todo__date:focus { outline: none; background: #fff;
+                    border-bottom: 2px solid var(--accent); padding-bottom: 4px; }
+
 /* ---- ボタン ---- */
 .todo__btn { font: 13px/1.4 var(--font); color: var(--text); cursor: pointer;
              padding: 5px 12px; white-space: nowrap; background: rgba(255, 255, 255, .7);
@@ -39,13 +47,22 @@
                accent-color: var(--accent); }
 .todo__text { flex: 1; min-width: 0; font-size: 14px; overflow-wrap: anywhere; }
 .todo__item.is-done .todo__text { color: var(--muted); text-decoration: line-through; }
+/* 期限表示：期限切れ＝赤、今日＝青 */
+.todo__due { flex: none; font-size: 12px; color: var(--muted); white-space: nowrap;
+             padding: 2px 8px; border-radius: 10px; background: var(--subtle); }
+.todo__due.is-overdue { color: #fff; background: #c42b1c; }
+.todo__due.is-today   { color: #fff; background: var(--accent); }
+.todo__item.is-done .todo__due { text-decoration: line-through; }
 .todo__actions { display: flex; gap: 4px; flex: none; }
 .todo__empty { padding: 12px 8px; }
 .todo .todo__note { margin-top: 12px; font-size: 12px; }
 
 /* ---- スマートフォン（767px以下）：タップ領域 44×44px 以上 ---- */
 @media (max-width: 767px) {
-  .todo__btn, .todo__input, .todo__edit { min-height: 44px; }
+  .todo__btn, .todo__input, .todo__edit, .todo__date { min-height: 44px; }
+  .todo__form { flex-wrap: wrap; }
+  .todo__form .todo__input { flex: 1 1 100%; }
+  .todo__form .todo__date { flex: 1; width: auto; }
   .todo__check { width: 24px; height: 24px; }
   .todo__item { flex-wrap: wrap; }
   .todo__actions { margin-left: auto; }

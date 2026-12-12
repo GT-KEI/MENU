@@ -6,6 +6,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const KEY   = "gt-todo-v1";
   const form  = root.querySelector(".todo__form");
   const input = root.querySelector(".todo__input");
+  const dueIn = root.querySelector("#todo-due");
   const list  = root.querySelector(".todo__list");
   const empty = root.querySelector(".todo__empty");
   const count = root.querySelector(".todo__count");
@@ -16,7 +17,9 @@ document.addEventListener("DOMContentLoaded", () => {
   function load() {
     try {
       const data = JSON.parse(localStorage.getItem(KEY));
-      return Array.isArray(data) ? data.filter((t) => t && typeof t.text === "string") : [];
+      if (!Array.isArray(data)) return [];
+      return data.filter((t) => t && typeof t.text === "string")
+                 .map((t) => ({ ...t, due: isDate(t.due) ? t.due : "" }));
     } catch {
       return [];
     }
@@ -25,6 +28,30 @@ document.addEventListener("DOMContentLoaded", () => {
     try { localStorage.setItem(KEY, JSON.stringify(todos)); }
     catch { alert("保存できませんでした。ブラウザの設定を確認してください。"); }
   }
+  // ---- 期限（"YYYY-MM-DD" 形式。未設定は ""） ----
+  function isDate(v) { return typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v); }
+  function today() {
+    const d = new Date();
+    return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, "0"),
+            String(d.getDate()).padStart(2, "0")].join("-");
+  }
+  // "2026-12-15" → "12/15(火)"
+  function formatDue(v) {
+    const [y, m, d] = v.split("-").map(Number);
+    const w = "日月火水木金土"[new Date(y, m - 1, d).getDay()];
+    return `${m}/${d}(${w})`;
+  }
+  function dueBadge(t) {
+    const span = document.createElement("span");
+    span.className = "todo__due";
+    const t0 = today();
+    let label = "期限 " + formatDue(t.due);
+    if (!t.done && t.due < t0) { span.classList.add("is-overdue"); label += " 期限切れ"; }
+    else if (!t.done && t.due === t0) { span.classList.add("is-today"); label += " 今日"; }
+    span.textContent = label;
+    return span;
+  }
+
   function newId() {
     return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
   }
@@ -65,7 +92,12 @@ document.addEventListener("DOMContentLoaded", () => {
         edit.value = t.text;
         edit.maxLength = 200;
         edit.setAttribute("aria-label", "ToDo の内容を編集");
-        li.append(edit);
+        const editDue = document.createElement("input");
+        editDue.type = "date";
+        editDue.className = "todo__date todo__edit-due";
+        editDue.value = t.due || "";
+        editDue.setAttribute("aria-label", "期限を編集");
+        li.append(edit, editDue);
         actions.append(button("保存", "save", "todo__btn--accent"),
                        button("キャンセル", "cancel"));
       } else {
@@ -73,6 +105,7 @@ document.addEventListener("DOMContentLoaded", () => {
         text.className = "todo__text";
         text.textContent = t.text;
         li.append(text);
+        if (t.due) li.append(dueBadge(t));
         actions.append(button("編集", "edit", "", `「${t.text}」を編集`),
                        button("削除", "delete", "todo__btn--danger", `「${t.text}」を削除`));
       }
@@ -92,8 +125,10 @@ document.addEventListener("DOMContentLoaded", () => {
   function commitEdit(id) {
     const li = list.querySelector(`[data-id="${id}"]`);
     const value = li.querySelector(".todo__edit").value.trim();
+    const due = li.querySelector(".todo__edit-due").value;
     if (!value) { alert("内容を入力してください。"); return; }
-    todos = todos.map((t) => (t.id === id ? { ...t, text: value, updatedAt: Date.now() } : t));
+    todos = todos.map((t) => (t.id === id
+      ? { ...t, text: value, due: isDate(due) ? due : "", updatedAt: Date.now() } : t));
     editingId = null;
     save(); render();
     focusIn(id, '[data-action="edit"]');
@@ -110,8 +145,10 @@ document.addEventListener("DOMContentLoaded", () => {
     e.preventDefault();
     const text = input.value.trim();
     if (!text) { input.focus(); return; }
-    todos.push({ id: newId(), text, done: false, createdAt: Date.now() });
+    const due = isDate(dueIn.value) ? dueIn.value : "";
+    todos.push({ id: newId(), text, due, done: false, createdAt: Date.now() });
     input.value = "";
+    dueIn.value = "";
     save(); render();
     input.focus();
   });
@@ -153,7 +190,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // 編集中：Enter で保存、Esc でキャンセル
   list.addEventListener("keydown", (e) => {
-    if (!e.target.classList.contains("todo__edit")) return;
+    if (!e.target.matches(".todo__edit, .todo__edit-due")) return;
     const id = e.target.closest(".todo__item").dataset.id;
     if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); commitEdit(id); }
     if (e.key === "Escape") { e.stopPropagation(); cancelEdit(id); }
