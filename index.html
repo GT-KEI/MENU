@@ -16,10 +16,18 @@
                  border: 1px solid rgba(0,0,0,.0578); border-radius: 8px; }
     .page-main h2 { font-size: 20px; font-weight: 600; margin: 0 0 8px; }
     .page-main p { font-size: 13px; color: #5d5d5d; margin: 0; }
-    @media (max-width: 767px) { .page-main { margin: 12px; } }
+    /* 左上のタイトル（Windows 11 のタイトルバー風） */
+    .site-header { padding: 14px 24px; font-family: "Segoe UI Variable Display", "Segoe UI", "Yu Gothic UI", Meiryo, sans-serif;
+                   background: rgba(255,255,255,.5); border-bottom: 1px solid rgba(0,0,0,.0578); }
+    .site-title { margin: 0; font-size: 20px; font-weight: 600; color: #1a1a1a; }
+    .site-title small { margin-left: 8px; font-size: 14px; font-weight: 400; color: #5d5d5d; }
+    @media (max-width: 767px) { .page-main { margin: 12px; } .site-header { padding: 12px 16px; } }
   </style>
 </head>
 <body>
+<header class="site-header">
+  <h1 class="site-title">グランドテック<small>山形営業所</small></h1>
+</header>
 <nav class="gnav" aria-label="グローバルナビゲーション">
   <ul class="gnav__list">
     <li class="gnav__item">
