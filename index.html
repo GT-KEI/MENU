@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>グランドテック山形営業所 Menu</title>
   <link rel="stylesheet" href="css/gnav.css">
+  <link rel="stylesheet" href="css/todo.css">
   <script src="js/gnav.js" defer></script>
+  <script src="js/todo.js" defer></script>
   <style>
     /* Windows 11 の Mica 風背景 */
     body { margin: 0; min-height: 100vh; padding: 1px 0;
@@ -142,8 +144,21 @@
 </nav>
 
 <main class="page-main">
-  <h2>ピックアップ</h2>
-  <p>（ページ本文をここに記述）</p>
+  <section class="todo" aria-labelledby="todo-title">
+    <div class="todo__head">
+      <h2 id="todo-title">ToDoリスト</h2>
+      <span class="todo__count" aria-live="polite"></span>
+    </div>
+    <form class="todo__form">
+      <label for="todo-input" class="visually-hidden">新しいToDo</label>
+      <input id="todo-input" class="todo__input" type="text" maxlength="200"
+             placeholder="新しいToDoを入力して［追加］" autocomplete="off">
+      <button type="submit" class="todo__btn todo__btn--accent">追加</button>
+    </form>
+    <ul class="todo__list"></ul>
+    <p class="todo__empty">ToDoはありません。</p>
+    <p class="todo__note">※ データはこのブラウザ内に保存されます（他の端末・ブラウザとは共有されません）。</p>
+  </section>
 </main>
 </body>
 </html>
