@@ -5,19 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>グランドテック山形営業所 Menu</title>
   <link rel="stylesheet" href="css/gnav.css">
-  <link rel="stylesheet" href="css/todo.css">
   <script src="js/gnav.js" defer></script>
-  <script src="js/todo.js" defer></script>
   <style>
     /* Windows 11 の Mica 風背景 */
     body { margin: 0; min-height: 100vh; padding: 1px 0;
            background: #f3f3f3 linear-gradient(135deg, #e8eef8 0%, #f3f3f3 45%, #f4eef5 100%) fixed; }
-    .page-main { max-width: 1000px; margin: 16px auto; padding: 16px 20px; box-sizing: border-box;
-                 font-family: "Segoe UI Variable Text", "Segoe UI", "Yu Gothic UI", Meiryo, sans-serif;
-                 color: #1a1a1a; background: rgba(255,255,255,.72);
-                 border: 1px solid rgba(0,0,0,.0578); border-radius: 8px; }
-    .page-main h2 { font-size: 20px; font-weight: 600; margin: 0 0 8px; }
-    .page-main p { font-size: 13px; color: #5d5d5d; margin: 0; }
     /* 左上のタイトル（Windows 11 のタイトルバー風） */
     .site-header { padding: 14px 24px; font-family: "Segoe UI Variable Display", "Segoe UI", "Yu Gothic UI", Meiryo, sans-serif;
                    background: rgba(255,255,255,.5); border-bottom: 1px solid rgba(0,0,0,.0578); }
@@ -26,7 +18,7 @@
     .site-logout:hover { background: rgba(0,0,0,.0373); text-decoration: underline; }
     .site-title { margin: 0; font-size: 20px; font-weight: 600; color: #1a1a1a; }
     .site-title small { margin-left: 8px; font-size: 14px; font-weight: 400; color: #5d5d5d; }
-    @media (max-width: 767px) { .page-main { margin: 12px; } .site-header { padding: 12px 16px; } }
+    @media (max-width: 767px) { .site-header { padding: 12px 16px; } }
   </style>
 </head>
 <body>
@@ -43,10 +35,10 @@
               aria-expanded="false" aria-controls="panel-1">メニューを開く</button>
     </li>
     <li class="gnav__item">
-      <span class="gnav__title">インターネット</span>
-      <img class="gnav__icon" src="img/icon-internet.svg" alt="" width="48" height="48">
-      <button type="button" class="gnav__toggle"
-              aria-expanded="false" aria-controls="panel-2">メニューを開く</button>
+      <span class="gnav__title">スケジュール管理</span>
+      <img class="gnav__icon" src="img/icon-schedule.svg" alt="" width="48" height="48">
+      <!-- パネルを持たず、外部ページを新しいタブで開くタブ -->
+      <a class="gnav__toggle" href="https://yotei-smoky.vercel.app/" target="_blank" rel="noopener">メニューを開く</a>
     </li>
     <li class="gnav__item">
       <span class="gnav__title">コンテンツ</span>
@@ -104,31 +96,6 @@
     <button type="button" class="gnav__close">× 閉じる</button>
   </div>
 
-  <div class="gnav__panel" id="panel-2" hidden>
-    <div class="gnav__panel-inner">
-      <a class="gnav__top" href="#">
-        <img src="img/thumb-internet.svg" alt="" width="240" height="150">
-        <span>インターネット トップ</span></a>
-      <div class="gnav__col">
-        <a class="gnav__link" href="#">光回線</a>
-        <p>ご自宅向け高速光インターネットサービスはこちら</p>
-        <a class="gnav__link" href="#">ホームルーター</a>
-        <p>工事不要ですぐに使えるホームルーターはこちら</p>
-      </div>
-      <div class="gnav__col">
-        <a class="gnav__link" href="#">料金・割引</a>
-        <p>インターネットの料金プラン、セット割引はこちら</p>
-        <a class="gnav__link" href="#">キャンペーン</a>
-        <p>インターネットに関するキャンペーン情報はこちら</p>
-      </div>
-      <div class="gnav__col">
-        <a class="gnav__link" href="#">提供エリア・お申し込み</a>
-        <p>ご住所の提供エリア確認とお申し込みはこちら</p>
-      </div>
-    </div>
-    <button type="button" class="gnav__close">× 閉じる</button>
-  </div>
-
   <div class="gnav__panel" id="panel-3" hidden>
     <div class="gnav__panel-inner">
       <a class="gnav__top" href="#">
@@ -156,24 +123,5 @@
 
 </nav>
 
-<main class="page-main">
-  <section class="todo" aria-labelledby="todo-title">
-    <div class="todo__head">
-      <h2 id="todo-title">ToDoリスト</h2>
-      <span class="todo__count" aria-live="polite"></span>
-    </div>
-    <form class="todo__form">
-      <label for="todo-input" class="visually-hidden">新しいToDo</label>
-      <input id="todo-input" class="todo__input" type="text" maxlength="200"
-             placeholder="新しいToDoを入力して［追加］" autocomplete="off">
-      <label for="todo-due" class="visually-hidden">期限（任意）</label>
-      <input id="todo-due" class="todo__date" type="date" title="期限（任意）">
-      <button type="submit" class="todo__btn todo__btn--accent">追加</button>
-    </form>
-    <ul class="todo__list"></ul>
-    <p class="todo__empty">ToDoはありません。</p>
-    <p class="todo__note">※ データはこのブラウザ内に保存されます（他の端末・ブラウザとは共有されません）。</p>
-  </section>
-</main>
 </body>
 </html>

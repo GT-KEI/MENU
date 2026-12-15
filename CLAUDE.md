@@ -13,6 +13,5 @@
 
 ## プロジェクト概要
 - `index.html` / `css/gnav.css` / `js/gnav.js` / `img/`: 要領書（UI-NAV-001）準拠のメガメニュー本体
-- `css/todo.css` / `js/todo.js`: ToDoリスト（登録・更新・削除。データはブラウザの localStorage に保存）
 - `megamenu_sample.html`: 要領書付録の1ファイル版サンプル（参照用）
 - `メガメニューUI作成要領書.docx`: UI作成の要領書（仕様の参照元）
