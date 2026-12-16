@@ -37,8 +37,8 @@
     <li class="gnav__item">
       <span class="gnav__title">見積書</span>
       <img class="gnav__icon" src="img/icon-estimate.svg" alt="" width="48" height="48">
-      <button type="button" class="gnav__toggle"
-              aria-expanded="false" aria-controls="panel-1">メニューを開く</button>
+      <!-- パネルを持たず、外部ページを新しいタブで開くタブ -->
+      <a class="gnav__toggle" href="https://test-20261212-gt-kei.vercel.app" target="_blank" rel="noopener">メニューを開く</a>
     </li>
     <li class="gnav__item">
       <span class="gnav__title">コンテンツ</span>
@@ -61,40 +61,6 @@
   </ul>
 
   <!-- ドロップダウンパネル（タブ1つにつき1つ） -->
-
-  <div class="gnav__panel" id="panel-1" hidden>
-    <!-- 6項目を独立したマスとして並べる（上下で組にしない） -->
-    <div class="gnav__panel-inner gnav__panel-inner--cells">
-      <a class="gnav__top" href="https://test-20261212-gt-kei.vercel.app/estimates">
-        <img src="img/thumb-estimate.svg" alt="" width="240" height="150">
-        <span>見積書 トップ</span></a>
-      <div class="gnav__col">
-        <a class="gnav__link" href="https://test-20261212-gt-kei.vercel.app/estimates" target="_blank" rel="noopener">柱状改良(山形営業所)</a>
-        <p>山形営業所で施工する柱状改良工事の見積書はこちら</p>
-      </div>
-      <div class="gnav__col">
-        <a class="gnav__link" href="#">柱状改良(本社)</a>
-        <p>本社で施工する柱状改良工事の見積書はこちら</p>
-      </div>
-      <div class="gnav__col">
-        <a class="gnav__link" href="#">表層改良</a>
-        <p>表層改良工事の見積書はこちら</p>
-      </div>
-      <div class="gnav__col">
-        <a class="gnav__link" href="#">地盤調査(ボーリング)</a>
-        <p>ボーリング調査の見積書はこちら</p>
-      </div>
-      <div class="gnav__col">
-        <a class="gnav__link" href="#">地盤調査(SWS)</a>
-        <p>スクリューウエイト貫入試験（SWS試験）の見積書はこちら</p>
-      </div>
-      <div class="gnav__col">
-        <a class="gnav__link" href="#">その他</a>
-        <p>上記以外の工事・調査の見積書はこちら</p>
-      </div>
-    </div>
-    <button type="button" class="gnav__close">× 閉じる</button>
-  </div>
 
   <div class="gnav__panel" id="panel-3" hidden>
     <div class="gnav__panel-inner">
